@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Grape3DS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A0A4A"/>
+      <stop offset="0.55" stop-color="#4A148C"/>
+      <stop offset="1" stop-color="#7B1FA2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#CE93D8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#CE93D8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <circle cx="1080" cy="70" r="260" fill="url(#glow)"/>
+  <circle cx="120" cy="390" r="220" fill="url(#glow)"/>
+  <g opacity="0.16" fill="#FFFFFF">
+    <circle cx="1010" cy="300" r="46"/><circle cx="1086" cy="262" r="38"/><circle cx="1148" cy="316" r="42"/>
+    <circle cx="1052" cy="352" r="34"/><circle cx="1120" cy="378" r="28"/>
+    <circle cx="180" cy="80" r="30"/><circle cx="238" cy="52" r="22"/><circle cx="222" cy="112" r="24"/>
+  </g>
+  <g transform="translate(120,72) scale(1.15)">
+    <rect width="240" height="240" rx="52" fill="#38006B"/>
+    <path d="M120 34c4 14 2 24-6 34" fill="none" stroke="#7CB342" stroke-width="9" stroke-linecap="round"/>
+    <path d="M122 42c22-18 48-16 62 2-16 16-42 18-62-2z" fill="#8BC34A"/>
+    <g fill="#AB47BC">
+      <circle cx="88" cy="86" r="27"/><circle cx="128" cy="82" r="27"/><circle cx="164" cy="94" r="25"/>
+      <circle cx="76" cy="124" r="26"/><circle cx="114" cy="120" r="28"/><circle cx="152" cy="128" r="26"/>
+      <circle cx="94" cy="160" r="26"/><circle cx="132" cy="162" r="26"/>
+      <circle cx="113" cy="196" r="24"/>
+    </g>
+    <g fill="#E1BEE7" opacity="0.9">
+      <circle cx="79" cy="77" r="8"/><circle cx="119" cy="73" r="8"/><circle cx="105" cy="111" r="8"/>
+      <circle cx="85" cy="151" r="8"/><circle cx="104" cy="187" r="7"/>
+    </g>
+  </g>
+  <text x="470" y="185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="104" font-weight="800" fill="#FFFFFF">Grape<tspan fill="#CE93D8">3DS</tspan></text>
+  <text x="476" y="248" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" fill="#E1BEE7">Emulador de Nintendo 3DS para Android</text>
+  <text x="476" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="27" fill="#CE93D8">Tela cheia sem esticar · preset anti-travadinha · identidade roxa</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="700">
+    <rect x="476" y="326" width="252" height="42" rx="21" fill="#FF8F00"/>
+    <text x="602" y="355" text-anchor="middle" fill="#FFFFFF">Poké Laranja</text>
+    <rect x="744" y="326" width="252" height="42" rx="21" fill="#FFFFFF" opacity="0.16"/>
+    <text x="870" y="355" text-anchor="middle" fill="#FFFFFF">Sem fins lucrativos</text>
+  </g>
+</svg>

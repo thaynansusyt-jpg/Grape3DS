@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Grape3DS">
+  <rect width="240" height="240" rx="52" fill="#4A148C"/>
+  <path d="M120 34c4 14 2 24-6 34" fill="none" stroke="#7CB342" stroke-width="9" stroke-linecap="round"/>
+  <path d="M122 42c22-18 48-16 62 2-16 16-42 18-62-2z" fill="#8BC34A"/>
+  <g fill="#AB47BC">
+    <circle cx="88" cy="86" r="27"/><circle cx="128" cy="82" r="27"/><circle cx="164" cy="94" r="25"/>
+    <circle cx="76" cy="124" r="26"/><circle cx="114" cy="120" r="28"/><circle cx="152" cy="128" r="26"/>
+    <circle cx="94" cy="160" r="26"/><circle cx="132" cy="162" r="26"/>
+    <circle cx="113" cy="196" r="24"/>
+  </g>
+  <g fill="#CE93D8" opacity="0.85">
+    <circle cx="79" cy="77" r="8"/><circle cx="119" cy="73" r="8"/><circle cx="105" cy="111" r="8"/>
+    <circle cx="85" cy="151" r="8"/><circle cx="104" cy="187" r="7"/>
+  </g>
+</svg>

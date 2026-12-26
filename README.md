@@ -1,96 +1,97 @@
-# Grape3DS 🍇
+<p align="center">
+  <img src="docs/grape-banner.svg" alt="Grape3DS — emulador de Nintendo 3DS para Android" width="100%">
+</p>
 
-Fork do **AzaharPlus** (baseado no Azahar/Citra), feito pelo **Poké Laranja**, **sem fins lucrativos**, para o Samsung A15s (Helio G99, Mali-G57, 4 GB RAM). Interface roxa, identidade de uva e preset **Grape A15s** anti-travadinhas: resolução 1x, cache de shaders em disco persistente, compilação assíncrona de shaders ligada (desligável), JIT 100%, limite de frames ligado. Vulkan/OpenGL: teste um por vez no mesmo trecho.
+<p align="center">
+  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-v0.1-7B1FA2?style=for-the-badge">
+  <img alt="Plataforma" src="https://img.shields.io/badge/plataforma-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue?style=for-the-badge">
+  <img alt="Base" src="https://img.shields.io/badge/base-AzaharPlus-4A148C?style=for-the-badge">
+  <img alt="Sem fins lucrativos" src="https://img.shields.io/badge/sem%20fins-lucrativos-FF8F00?style=for-the-badge">
+</p>
 
-Licença GPL-3.0. Créditos ao AzaharPlus, Azahar e Citra. Nenhum jogo, chave ou firmware incluído — use suas próprias cópias. Pacote Android: `dev.grape3ds.emulator` (coexiste com o Azahar).
+<p align="center">
+  <strong>Fork do AzaharPlus, feito pelo Poké Laranja, sem fins lucrativos.</strong><br>
+  Identidade de uva, interface roxa e foco em jogar sem travadinhas em celulares modestos.
+</p>
 
 ---
 
-<b>AzaharPlus</b> is a fork of the Azahar 3DS emulator with extra features.
 
-Each version is the same as the corresponding version of Azahar exept for this:
-- Compatibility with all game files. If a file works with any Citra fork, it works with AzaharPlus.
-- Ability to download system files from official servers. No need for an actual 3DS.
-- Compatibility with older CPUs (no SSE4.2 required)
-- Compatibility with Android 9
-- ZipPass: A new way to exchange StreetPass data through zip files
-- Built in cheats
-- Amiibo generation
-- Better multiplayer compatibility with other Citra forks
-- cia files (games, updates and DLCs) can be placed in the game folder like cci/3ds files instead of being installed
-- cci/3ds games appear on the 3ds home screen as if they were installed
+## O que é o Grape3DS?
+
+O Grape3DS é um fork do **AzaharPlus** (que por sua vez é baseado no **Azahar** e no **Citra**), criado para rodar bem no **Samsung Galaxy A15s** (MediaTek Helio G99, Mali-G57, 4 GB de RAM) — e em aparelhos parecidos.
+
+A ideia é simples: pegar uma base forte e já deixar tudo ajustado de fábrica, para você abrir o jogo e jogar, sem precisar caçar configuração escondida.
+
+## Recursos
+
+- 🍇 **Identidade própria** — nome Grape3DS, ícone de uva minimalista, interface toda roxa e nome de usuário padrão do console: **Grape**.
+- 🔐 **Jogos criptografados e CIA direto na pasta** — herdado do AzaharPlus: arquivos `.3ds`/`.cci` criptografados e `.cia` (jogos, atualizações e DLCs) podem ficar na pasta de jogos, sem precisar instalar um por um.
+- 🖥️ **Tela cheia de verdade** — usa a área toda da tela, incluindo a região do notch/cutout, **sem esticar o jogo** (proporções originais das telas do 3DS preservadas) e **sem outlines/bordas decorativas** ao redor das telas. As sobras ficam em roxo escuro limpo.
+- ⚡ **Preset Grape A15s anti-travadinha** — ajustes ligados por padrão para reduzir os engasgos de compilação de shaders:
+  - compilação assíncrona de shaders ligada (desligável nas configurações);
+  - cache de shaders em disco persistente;
+  - resolução nativa 1x;
+  - JIT ligado, CPU em 100% e limite de frames ligado.
+- 💬 **Popup de créditos na primeira abertura** — aviso de que o fork é baseado no AzaharPlus, feito pelo Poké Laranja e sem fins lucrativos.
+- 📦 **Pacote próprio** (`dev.grape3ds.emulator`) — instala ao lado do Azahar/AzaharPlus que você já tenha, sem substituir nada.
+
+## Jogos na matriz de testes
+
+Testes feitos no Samsung A15s. A v0.1 está em validação — relatos e logs são bem-vindos!
+
+| Jogo | Situação |
+|---|---|
+| Pokémon Ultra Sun | Já rodava na base; alvo principal do preset anti-travadinha |
+| Super Smash Bros. for Nintendo 3DS | Já rodava na base; alvo principal do preset anti-travadinha |
+| The Legend of Zelda: Ocarina of Time 3D | Na matriz de testes da v0.1 |
+| Super Mario 3D Land | Na matriz de testes da v0.1 |
+| Animal Crossing: New Leaf — Welcome amiibo | Na matriz de testes da v0.1 |
+| Hey! Pikmin | Na matriz de testes da v0.1 |
+| Super Mario Maker for Nintendo 3DS | Na matriz de testes da v0.1 |
+
+> Dica de teste: na primeira passagem por um trecho novo, alguns shaders ainda compilam. Na segunda passagem, com o cache quente, o jogo tende a ficar bem mais liso.
+
+## Instalação (Android)
+
+1. Baixe o APK do Grape3DS e instale no celular. O Android pode mostrar o aviso padrão de "app fora da loja" — isso é normal para APK instalado manualmente.
+2. Abra o Grape3DS e confirme o popup de créditos.
+3. Aponte a pasta onde estão os **seus** jogos (`.3ds`, `.cci` ou `.cia`) e jogue.
+4. Se quiser comparar Vulkan e OpenGL, teste um de cada vez no mesmo trecho do jogo.
+
+**Requisitos recomendados:** Android 10 ou mais novo, processador 64-bit (arm64) e 4 GB de RAM.
 
 
-The Azahar logo is the property of PabloMK7 and angyartanddraw
----
+## Perguntas frequentes
 
-![Azahar Emulator](https://azahar-emu.org/resources/images/logo/azahar-name-and-logo.svg)
-![Plus](https://cdn-icons-png.flaticon.com/128/226/226974.png)
+**O Grape3DS substitui o Azahar/AzaharPlus que já tenho?**
+Não. Ele usa pacote próprio (`dev.grape3ds.emulator`) e instala ao lado, sem apagar o outro emulador nem os dados dele.
 
-![GitHub Release](https://img.shields.io/github/v/release/AzaharPlus/AzaharPlus?label=Current%20Release)
-![GitHub Downloads](https://img.shields.io/github/downloads/AzaharPlus/AzaharPlus/total?logo=github&label=GitHub%20Downloads)
+**Preciso descriptografar meus jogos?**
+Não. Como o AzaharPlus, o Grape3DS aceita arquivos criptografados e `.cia` direto na pasta de jogos. Você só precisa das suas próprias cópias.
 
-# Installation
+**Por que deu uma travadinha na primeira vez que entrei numa área nova?**
+Provavelmente um shader novo compilando. Com a compilação assíncrona e o cache em disco ligados, a segunda passagem pelo mesmo trecho tende a ser bem mais lisa.
 
-Download the latest release from [Releases](https://github.com/AzaharPlus/AzaharPlus/releases).
+**A tela cheia estica o jogo?**
+Não. Ela usa a área toda da tela preservando a proporção original das telas do 3DS, sem outlines/bordas decorativas.
 
-### Android
+**O Grape3DS vem com jogos?**
+Não. Nenhum jogo, chave, firmware ou arquivo de sistema é incluído. Use apenas cópias dos seus próprios jogos.
 
-The Android build is available in 2 flavors.
+**É pago?**
+Não. É um projeto de fã, gratuito e sem fins lucrativos, feito pelo Poké Laranja.
 
-- Replace: It has the same application id as Azahar, so it will replace it on the device.
-Its display name is "AzaharPlus" and its icon background is blue.
-Use this one if you have other apps that target Azahar, like a frontend for example.
+## Aviso importante
 
-- Coexist: It has a new application id so it can coexist with Azahar without issues.
-Its display name is "+AzaharPlus+" and its icon background is red.
+- ⚠️ **Nenhum jogo, chave, firmware ou arquivo de sistema é incluído** neste projeto. Use apenas cópias dos seus próprios jogos.
+- O Grape3DS é um projeto de fã, **sem fins lucrativos** e sem nenhuma ligação com a Nintendo.
+- Nintendo 3DS é marca da Nintendo. Este projeto não é afiliado nem endossado por ela.
 
-### Cocoon
+## Créditos e licença
 
-The easiest way to use AzaharPlus with Cocoon is to uninstall Azahar and install the replace variant of AzaharPlus. It wiil be seen as Azahar by Cocoon.
+O Grape3DS é um fork do [AzaharPlus](https://github.com/AzaharPlus/AzaharPlus), baseado no [Azahar](https://github.com/azahar-emu/azahar) e no Citra. Todo o crédito pelo emulador vai para as equipes desses projetos e seus contribuidores.
 
-### Batocera
-
-To use AzaharPlus with Batocera you can install the Batocera Unofficial Add-ons
-
- https://github.com/batocera-unofficial-addons/batocera-unofficial-addons
-
-# ZipPass
-
-ZipPass allows you to share StreetPass data in the form of zip files.<br>
-On desktop it is in File > ZipPass. On android it is in the main menu.
-
-- It can only be used when no game is running.
-- It requires system files and LLE modules enabled.
-- You need to enable StreetPass in your games.
-- The export feature will save the StreetPass data of all your games in a xxx.pass.zip file.
-- The import feature lets you pick one or several xxx.pass.zip files and will simulate StreetPass tags.
-- You can pick as many files as you want for the import but every game has a limit for its queue and anything - beyond that will be ignored.
-- This is all pretty experimental so in case of issues, I added a menu to disable StreetPass on every game. You won't lose anything, you will simply need to enable StreetPass again.
-- I opened a topic on the github for people to share their data: [ZipPass Exchange](https://github.com/AzaharPlus/AzaharPlus/discussions/117)
-
-# Build instructions
-
-Please refer this repository's [wiki](https://github.com/AzaharPlus/AzaharPlus/wiki/Building-From-Source) for build instructions
-
-# Minimum requirements
-Below are the minimum requirements to run AzaharPlus:
-
-### Desktop
-```
-Operating System: Windows 10 (64-bit), or modern 64-bit Linux
-CPU: x86-64/ARM64 CPU (Windows for ARM not supported). Single core performance higher than 1,800 on Passmark
-GPU: OpenGL 4.3 or Vulkan 1.1 support
-Memory: 2GB of RAM. 4GB is recommended
-```
-### Android
-```
-Operating System: Android 9.0+ (64-bit)
-CPU: Snapdragon 835 SoC or better
-GPU: OpenGL ES 3.2 or Vulkan 1.1 support
-Memory: 2GB of RAM. 4GB is recommended
-```
-
-# Where to find this project
-- Github: https://github.com/AzaharPlus/AzaharPlus
-- Radicle: [rad:z3A98CGFJYqHnttims4N7jYNzRoDu](https://radicle.network/nodes/rosa.radicle.network/rad%3Az3A98CGFJYqHnttims4N7jYNzRoDu)
+- Feito pelo **Poké Laranja** 🍊🍇
+- Licença: [GPL-3.0](LICENSE.txt) — o código-fonte completo está neste repositório.
