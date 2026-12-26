@@ -11,9 +11,9 @@ enum class BooleanSetting(
     override val section: String,
     override val defaultValue: Boolean
 ) : AbstractSetting<Boolean> {
-    EXPAND_TO_CUTOUT_AREA(SettingKeys.expand_to_cutout_area(), CitraSettings.SECTION_LAYOUT, false),
+    EXPAND_TO_CUTOUT_AREA(SettingKeys.expand_to_cutout_area(), CitraSettings.SECTION_LAYOUT, true) // Grape3DS: fullscreen cheia,
     SPIRV_SHADER_GEN(SettingKeys.spirv_shader_gen(), CitraSettings.SECTION_RENDERER, true),
-    ASYNC_SHADERS(SettingKeys.async_shader_compilation(), CitraSettings.SECTION_RENDERER, false),
+    ASYNC_SHADERS(SettingKeys.async_shader_compilation(), CitraSettings.SECTION_RENDERER, true),
     DISABLE_SPIRV_OPTIMIZER(
         SettingKeys.disable_spirv_optimizer(),
         CitraSettings.SECTION_RENDERER,

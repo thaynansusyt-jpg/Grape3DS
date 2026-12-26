@@ -563,7 +563,8 @@ struct Values {
     Setting<bool> dump_command_buffers{false, Keys::dump_command_buffers};
     SwitchableSetting<bool> spirv_shader_gen{true, Keys::spirv_shader_gen};
     SwitchableSetting<bool> disable_spirv_optimizer{true, Keys::disable_spirv_optimizer};
-    SwitchableSetting<bool> async_shader_compilation{true, // Grape A15s anti-stutter default Keys::async_shader_compilation};
+    // Grape A15s anti-stutter default: async shader compilation on
+    SwitchableSetting<bool> async_shader_compilation{true, Keys::async_shader_compilation};
     SwitchableSetting<bool> async_presentation{true, Keys::async_presentation};
     SwitchableSetting<bool> use_hw_shader{true, Keys::use_hw_shader};
     SwitchableSetting<bool> use_disk_shader_cache{true, Keys::use_disk_shader_cache};
@@ -604,7 +605,7 @@ struct Values {
 #endif
          LayoutOption::HybridScreen, LayoutOption::CustomLayout},
         Keys::layouts_to_cycle};
-    SwitchableSetting<float, true> large_screen_proportion{4.f, 1.f, 16.f,
+    SwitchableSetting<float, true> large_screen_proportion{2.67f, 1.f, 16.f,
                                                            Keys::large_screen_proportion};
     SwitchableSetting<int> screen_gap{0, Keys::screen_gap};
     SwitchableSetting<SmallScreenPosition> small_screen_position{SmallScreenPosition::BottomRight,
@@ -637,9 +638,9 @@ struct Values {
     Setting<u16> custom_portrait_bottom_width{640, Keys::custom_portrait_bottom_width};
     Setting<u16> custom_portrait_bottom_height{480, Keys::custom_portrait_bottom_height};
 
-    SwitchableSetting<float> bg_red{0.f, Keys::bg_red};
-    SwitchableSetting<float> bg_green{0.f, Keys::bg_green};
-    SwitchableSetting<float> bg_blue{0.f, Keys::bg_blue};
+    SwitchableSetting<float> bg_red{0.102f, Keys::bg_red};
+    SwitchableSetting<float> bg_green{0.020f, Keys::bg_green};
+    SwitchableSetting<float> bg_blue{0.145f, Keys::bg_blue};
 
 #ifdef ANDROID
     // On Android, whether Stereoscopic 3D is actually enabled is controlled by another setting:
