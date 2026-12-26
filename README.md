@@ -1,3 +1,11 @@
+# Grape3DS 🍇
+
+Fork do **AzaharPlus** (baseado no Azahar/Citra), feito pelo **Poké Laranja**, **sem fins lucrativos**, para o Samsung A15s (Helio G99, Mali-G57, 4 GB RAM). Interface roxa, identidade de uva e preset **Grape A15s** anti-travadinhas: resolução 1x, cache de shaders em disco persistente, compilação assíncrona de shaders ligada (desligável), JIT 100%, limite de frames ligado. Vulkan/OpenGL: teste um por vez no mesmo trecho.
+
+Licença GPL-3.0. Créditos ao AzaharPlus, Azahar e Citra. Nenhum jogo, chave ou firmware incluído — use suas próprias cópias. Pacote Android: `dev.grape3ds.emulator` (coexiste com o Azahar).
+
+---
+
 <b>AzaharPlus</b> is a fork of the Azahar 3DS emulator with extra features.
 
 Each version is the same as the corresponding version of Azahar exept for this:

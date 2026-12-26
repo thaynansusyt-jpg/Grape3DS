@@ -22,6 +22,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
@@ -115,6 +116,20 @@ class MainActivity :
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Grape3DS: aviso de créditos na primeira abertura (Poké Laranja, sem fins lucrativos)
+        val grapePrefs = getSharedPreferences("grape3ds", Context.MODE_PRIVATE)
+        if (!grapePrefs.getBoolean("grape_notice_shown", false)) {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.grape_notice_title)
+                .setMessage(R.string.grape_notice_message)
+                .setPositiveButton(R.string.grape_notice_button) { dialog, _ ->
+                    grapePrefs.edit().putBoolean("grape_notice_shown", true).apply()
+                    dialog.dismiss()
+                }
+                .setCancelable(false)
+                .show()
+        }
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)

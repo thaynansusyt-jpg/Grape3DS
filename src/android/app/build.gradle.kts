@@ -20,7 +20,7 @@ plugins {
  * next 680 years.
  */
 val autoVersion = (((System.currentTimeMillis() / 1000) - 1451606400) / 10).toInt()
-val abiFilter = listOf("arm64-v8a", "x86_64")
+val abiFilter = listOf("arm64-v8a") // Grape3DS: arm64 only (A15s)
 
 val downloadedJniLibsPath = "${layout.buildDirectory.get().asFile.path}/downloadedJniLibs"
 
@@ -63,12 +63,12 @@ android {
         // The application ID refers to Lime3DS to allow for
         // the Play Store listing, which was originally set up for Lime3DS, to still be used.
         // applicationId = "org.azahar_emu.azahar"
-        applicationId = "io.github.lime3ds.android"
+        applicationId = "dev.grape3ds.emulator" // Grape3DS coexists with Azahar
 
         minSdk = 28
         targetSdk = 35
         versionCode = autoVersion
-        versionName = getGitVersion()
+        versionName = "0.1" // Grape3DS v0.1
 
         ndk {
             //noinspection ChromeOsAbiSupport
@@ -181,7 +181,7 @@ android {
         register("googlePlay") {
             dimension = "version"
             versionNameSuffix = "-googleplay"
-            // applicationId = "io.github.lime3ds.android"
+            // applicationId = "dev.grape3ds.emulator" // Grape3DS coexists with Azahar
         }
     }
 

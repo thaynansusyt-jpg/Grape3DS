@@ -3,8 +3,12 @@
 <resources>
 
     <!-- General application strings -->
-    <string name="app_name" translatable="false">AzaharPlus</string>
-    <string name="app_disclaimer">This software will run applications for the Nintendo 3DS handheld game console. No game titles are included.\n\nBefore you can begin with emulating, please select a folder to store Azahar\'s user data in.\n\nWhat\'s this:\n<a href='https://web.archive.org/web/20240304193549/https://github.com/citra-emu/citra/wiki/Citra-Android-user-data-and-storage'>Wiki - Citra Android user data and storage</a></string>
+    <string name="app_name" translatable="false">Grape3DS</string>
+        <string name="grape_notice_title" translatable="false">Grape3DS 🍇</string>
+    <string name="grape_notice_message" translatable="false">Este fork é baseado no AzaharPlus (que por sua vez é baseado no Azahar/Citra), feito pelo Poké Laranja, sem fins lucrativos.\n\nCódigo aberto sob a licença GPL-3.0. Créditos ao AzaharPlus, ao Azahar e ao Citra. Nenhum jogo vem incluído — use suas próprias cópias.</string>
+    <string name="grape_notice_button" translatable="false">Entendi</string>
+    <string name="grape_preset_name" translatable="false">Grape A15s (anti-travadinhas)</string>
+    <string name="app_disclaimer">This software will run applications for the Nintendo 3DS handheld game console. No game titles are included.\n\nBefore you can begin with emulating, please select a folder to store Grape3DS\'s user data in.\n\nWhat\'s this:\n<a href='https://web.archive.org/web/20240304193549/https://github.com/citra-emu/citra/wiki/Citra-Android-user-data-and-storage'>Wiki - Citra Android user data and storage</a></string>
     <string name="app_notification_channel_name" translatable="false">Azahar</string>
     <string name="app_notification_channel_id" translatable="false">Azahar</string>
     <string name="app_notification_channel_description">Azahar 3DS emulator notifications</string>
