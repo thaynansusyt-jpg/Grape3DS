@@ -97,6 +97,11 @@
             android:exported="false"
             android:theme="@style/Theme.Citra.Main"
             android:label="@string/cheats"/>
+        <activity
+            android:name="org.citra.citra_emu.ui.main.GrapeOnlineActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Citra.Main"
+            android:label="Online Grape"/>
     </application>
 
 </manifest>

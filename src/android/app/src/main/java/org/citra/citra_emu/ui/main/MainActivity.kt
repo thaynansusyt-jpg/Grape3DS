@@ -17,6 +17,8 @@ import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
 import android.view.WindowManager
 import android.view.animation.PathInterpolator
+import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
@@ -116,6 +118,21 @@ class MainActivity :
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Grape3DS Online Grape (Tijolo 1)
+        (binding.root as? android.view.ViewGroup)?.let { root ->
+            val grapeBtn = Button(this).apply {
+                text = "🍇 Online"
+                setBackgroundColor(android.graphics.Color.parseColor("#7B1FA2"))
+                setTextColor(android.graphics.Color.WHITE)
+                setOnClickListener {
+                    startActivity(Intent(this@MainActivity, GrapeOnlineActivity::class.java))
+                }
+            }
+            root.addView(grapeBtn, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply { gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END; setMargins(0,0,32,220) })
+        }
 
         // Grape3DS: aviso de créditos na primeira abertura (Poké Laranja, sem fins lucrativos)
         val grapePrefs = getSharedPreferences("grape3ds", Context.MODE_PRIVATE)

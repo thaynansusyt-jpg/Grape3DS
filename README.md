@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-v0.1-7B1FA2?style=for-the-badge">
+  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-v0.2-7B1FA2?style=for-the-badge">
   <img alt="Plataforma" src="https://img.shields.io/badge/plataforma-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white">
   <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue?style=for-the-badge">
   <img alt="Base" src="https://img.shields.io/badge/base-AzaharPlus-4A148C?style=for-the-badge">
@@ -23,6 +23,9 @@
 O Grape3DS é um fork do **AzaharPlus** (que por sua vez é baseado no **Azahar** e no **Citra**), criado para rodar bem no **Samsung Galaxy A15s** (MediaTek Helio G99, Mali-G57, 4 GB de RAM) — e em aparelhos parecidos.
 
 A ideia é simples: pegar uma base forte e já deixar tudo ajustado de fábrica, para você abrir o jogo e jogar, sem precisar caçar configuração escondida.
+
+## 🍇 Online Grape (Tijolo 1 — v0.2)
+Conta Grape própria + lobby de salas, criado do zero pelo Poké Laranja, sem depender de servidor da Nintendo: botão **🍇 Online** no app, criar conta (sem e-mail obrigatório, senha com hash forte), código de amigo Grape e sala SSB 3DS com heartbeat (some se o host cair). Backend leve em `server/grape-lobby/`, hospedável em free tier; modo local testa tudo no próprio aparelho. Partida online entre redes diferentes é o próximo tijolo — sem promessa furada.
 
 ## Recursos
 

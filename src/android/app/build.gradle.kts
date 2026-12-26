@@ -68,7 +68,7 @@ android {
         minSdk = 28
         targetSdk = 35
         versionCode = autoVersion
-        versionName = "0.1" // Grape3DS v0.1
+        versionName = "0.2" // Grape3DS v0.1
 
         ndk {
             //noinspection ChromeOsAbiSupport
