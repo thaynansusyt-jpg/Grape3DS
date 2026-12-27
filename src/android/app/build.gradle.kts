@@ -4,6 +4,7 @@
 
 import android.databinding.tool.ext.capitalizeUS
 import de.undercouch.gradle.tasks.download.Download
+import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -101,7 +102,7 @@ android {
     signingConfigs {
         getByName("debug") {
             val b64 = file("keystore/grape-debug.p12.b64").readText().replace("\\s".toRegex(), "")
-            val decoded = java.util.Base64.getDecoder().decode(b64)
+            val decoded = Base64.getDecoder().decode(b64)
             val ks = file("${layout.buildDirectory.get()}/grape-debug.p12")
             ks.parentFile.mkdirs()
             ks.writeBytes(decoded)
