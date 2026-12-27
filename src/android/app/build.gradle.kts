@@ -68,7 +68,7 @@ android {
         minSdk = 28
         targetSdk = 35
         versionCode = autoVersion
-        versionName = "0.3" // Grape3DS v0.1
+        versionName = "0.3.1" // Grape3DS v0.1
 
         ndk {
             //noinspection ChromeOsAbiSupport
@@ -92,6 +92,25 @@ android {
         // ^ Has no suffix, unlike VERSION_NAME
         buildConfigField("String", "GIT_HASH", "\"${getGitHash()}\"")
         buildConfigField("String", "BRANCH", "\"${getBranch()}\"")
+    }
+
+    // Grape3DS: chave debug persistente do projeto, pra toda versao instalar
+    // por cima da anterior. Sem isso o CI gera uma chave nova a cada build
+    // e o Android recusa atualizar (assinatura diferente). Chave de teste
+    // publica do fork, sem fins lucrativos; nao e chave de loja.
+    signingConfigs {
+        getByName("debug") {
+            val b64 = file("keystore/grape-debug.p12.b64").readText().replace("\\s".toRegex(), "")
+            val decoded = java.util.Base64.getDecoder().decode(b64)
+            val ks = file("${layout.buildDirectory.get()}/grape-debug.p12")
+            ks.parentFile.mkdirs()
+            ks.writeBytes(decoded)
+            storeFile = ks
+            storeType = "PKCS12"
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     val keystoreFile = System.getenv("ANDROID_KEYSTORE_FILE")
