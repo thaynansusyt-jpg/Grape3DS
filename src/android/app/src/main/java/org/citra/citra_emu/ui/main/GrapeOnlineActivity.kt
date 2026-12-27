@@ -54,7 +54,7 @@ class GrapeOnlineActivity : AppCompatActivity() {
         userInput = field("Usuário Grape").apply { setText(prefs.getString("user", "")) }
         passInput = field("Senha (6+)", true)
         col.addView(urlInput); col.addView(userInput); col.addView(passInput)
-        status = label(prefs.getString("status", "Sem conta ainda.")); col.addView(status)
+        status = label(prefs.getString("status", "Sem conta ainda.") ?: "Sem conta ainda."); col.addView(status)
         col.addView(btn("Criar conta Grape") { auth(register = true) })
         col.addView(btn("Entrar") { auth(register = false) })
         col.addView(btn("Criar sala SSB 3DS") { createRoom() })
