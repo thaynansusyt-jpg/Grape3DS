@@ -68,6 +68,36 @@ class CheatsViewModel : ViewModel() {
         }
     }
 
+    // Grape3DS v0.3: banco de cheats online (Sharkive) por Title ID
+    fun grapeTitleIdHex(): String = GrapeCheatDatabase.titleIdHex(titleId)
+
+    /** Importa cheats baixados, sem duplicar e desligados. Retorna quantos entraram. */
+    fun importGrapeCheats(entries: List<GrapeCheatDatabase.Entry>): Int {
+        fun norm(s: String) = s.trim().uppercase().replace(Regex("\\s+"), " ")
+        val existing = cheats.map { norm(it.getName()) to norm(it.getCode()) }.toMutableSet()
+        var added = 0
+        for (entry in entries) {
+            val key = norm(entry.name) to norm(entry.code)
+            if (key in existing) continue
+            if (Cheat.isValidGatewayCode(entry.code) != 0) continue
+            val cheat = Cheat.createGatewayCode(
+                entry.name,
+                "Fonte: Sharkive (FlagBrew) - banco de cheats da comunidade",
+                entry.code
+            )
+            cheat.setEnabled(false)
+            CheatEngine.addCheat(cheat)
+            existing.add(key)
+            added++
+        }
+        if (added > 0) {
+            cheatsNeedSaving = true
+            saveIfNeeded()
+            load()
+        }
+        return added
+    }
+
     fun saveIfNeeded() {
         if (cheatsNeedSaving) {
             CheatEngine.saveCheatFile(titleId)
