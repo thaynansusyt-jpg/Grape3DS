@@ -60,6 +60,7 @@ import org.citra.citra_emu.model.Game
 import org.citra.citra_emu.utils.BuildUtil
 import org.citra.citra_emu.utils.FileUtil
 import org.citra.citra_emu.utils.GameIconUtils
+import org.citra.citra_emu.utils.GrapeBoxArt
 import org.citra.citra_emu.utils.Log
 import org.citra.citra_emu.viewmodel.GamesViewModel
 
@@ -634,6 +635,61 @@ class GameAdapter(
             val action = CheatsFragmentDirections.actionGlobalCheatsFragment(holder.game.titleId)
             view.findNavController().navigate(action)
             bottomSheetDialog.dismiss()
+        }
+
+        // Grape3DS: opcao BoxArt (caixa do jogo) pelo Title ID, segurando o jogo
+        val cheatsButton = bottomSheetView.findViewById<MaterialButton>(R.id.cheats)
+        (cheatsButton.parent as? ViewGroup)?.let { parent ->
+            val boxArtButton = MaterialButton(context).apply {
+                text = if (GrapeBoxArt.isEnabled(context)) {
+                    "🍇 BoxArt: ligada (toque p/ baixar/atualizar)"
+                } else {
+                    "🍇 Baixar BoxArt (caixa do jogo)"
+                }
+                setOnClickListener {
+                    val titleIdHex = String.format("%016X", holder.game.titleId)
+                    text = "🍇 Baixando caixa..."
+                    isEnabled = false
+                    CoroutineScope(Dispatchers.IO).launch {
+                        try {
+                            GrapeBoxArt.fetchCover(context, titleIdHex)
+                            GrapeBoxArt.setEnabled(context, true)
+                            launch(Dispatchers.Main) {
+                                Toast.makeText(
+                                    context,
+                                    "BoxArt baixada! A lista agora usa a caixa do jogo.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                bottomSheetDialog.dismiss()
+                                notifyItemRangeChanged(0, currentList.size)
+                            }
+                        } catch (e: Exception) {
+                            launch(Dispatchers.Main) {
+                                Toast.makeText(
+                                    context,
+                                    "Nenhuma caixa achada para $titleIdHex " +
+                                        "(ou faltou internet). Capinha normal mantida.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                isEnabled = true
+                                text = "🍇 Baixar BoxArt (caixa do jogo)"
+                            }
+                        }
+                    }
+                }
+                setOnLongClickListener {
+                    GrapeBoxArt.setEnabled(context, false)
+                    Toast.makeText(
+                        context,
+                        "BoxArt desligada: volta a capinha normal.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    bottomSheetDialog.dismiss()
+                    notifyItemRangeChanged(0, currentList.size)
+                    true
+                }
+            }
+            parent.addView(boxArtButton, parent.indexOfChild(cheatsButton) + 1)
         }
 
         bottomSheetView.findViewById<MaterialButton>(R.id.application_settings).setOnClickListener {

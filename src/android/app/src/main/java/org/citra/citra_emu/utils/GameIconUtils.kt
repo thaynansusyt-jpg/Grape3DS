@@ -59,8 +59,16 @@ object GameIconUtils {
             }
             .build()
 
+        // Grape3DS: BoxArt baixada (se ligada e em cache) no lugar da capinha;
+        // sem caixa, volta pra capinha normal do jogo.
+        val titleIdHex = "%016X".format(game.titleId)
+        val cover = if (GrapeBoxArt.isEnabled(activity)) {
+            GrapeBoxArt.cachedCover(activity, titleIdHex)
+        } else {
+            null
+        }
         val request = ImageRequest.Builder(activity)
-            .data(game)
+            .data(cover ?: game)
             .target(imageView)
             .error(R.drawable.no_icon)
             .transformations(

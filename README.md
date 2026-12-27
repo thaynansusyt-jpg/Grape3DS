@@ -30,6 +30,9 @@ Conta Grape própria + lobby de salas, criado do zero pelo Poké Laranja, sem de
 ## 🎮 Banco de cheats (v0.3)
 Na tela de cheats de cada jogo (segurar o jogo → Cheats), botão **🍇 Buscar cheats**: o Grape3DS identifica o jogo pelo **Title ID**, busca os cheats no **Sharkive (FlagBrew)** — banco aberto da comunidade, GPL-3.0 — e coloca na lista, **desligados**; ligue um por vez no interruptor. Sem internet, usa o **cache offline** da última busca. Cheats são da comunidade: podem não funcionar em toda região/versão e podem travar o jogo ou estragar o save — faça backup do save antes.
 
+## 📦 BoxArt — caixa do jogo (v0.3)
+Segurando um jogo na lista, opção **🍇 Baixar BoxArt**: pelo mesmo **Title ID**, o Grape3DS baixa a **caixa do jogo** da internet (base aberta thor-3ds-db) e a lista passa a mostrar a caixa no lugar da capinha normal. Segurar o botão desliga e volta a capinha. Caixa baixada fica em cache offline; jogo sem caixa mantém a capinha normal.
+
 ## Recursos
 
 - 🍇 **Identidade própria** — nome Grape3DS, ícone de uva minimalista, interface toda roxa e nome de usuário padrão do console: **Grape**.
